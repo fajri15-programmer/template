@@ -1,0 +1,263 @@
+/* =========================================
+   1. PENGATURAN UMUM (DIPAKAI SEMUA HALAMAN)
+   ========================================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #280872; /* Warna Biru Kafe */
+}
+
+/* =========================================
+   2. LAYOUT DASHBOARD & TABEL (FOTO 2)
+   ========================================= */
+
+/* Header & Footer */
+header {
+    background: #280872;
+    color: #fff;
+    padding: 15px 20px;
+    font-size: 20px;
+}
+
+footer {
+    background: #ccc;
+    color: #555;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Container utama Flexbox yang di ubah*/
+.container {
+    display: flex;
+    min-height: 100vh; /* vh = viewport height (100% tinggi layar) */
+    align-items: stretch; /* Memaksa aside dan section sama panjang ke bawah */
+}
+
+/* Sidebar (Bilah Samping Hitam) */
+aside {
+    flex: 30%;
+    background: #222;
+    min-height: 530px;
+}
+
+/* Konten Utama (Area Putih) */
+section.main {
+    flex: 80%;
+    flex-grow: 1;
+    background: #fff;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+/* Navigasi Menu Sidebar */
+.menu {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.menu li {
+    border-bottom: 1px dotted #444;
+}
+
+.menu a {
+    display: block;
+    padding: 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu a:hover, .menu a.aktif {
+    background: #000;
+    color: #ffcc00;
+}
+
+/* =========================================
+   3. DESAIN TABEL (SUPAYA FOTO 1 JADI RAPI)
+   ========================================= */
+.judul {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.table th {
+    background: #eee;
+}
+
+.tombol {
+    display: inline-block;
+    padding: 8px 15px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    background: #0868c8;
+}
+
+.tombol.edit { background: #084577; }
+.tombol.hapus { background: #c9810e; }
+
+/* =========================================
+   4. LOGIKA "SAKTI" UNTUK LOGIN (FOTO 3)
+   ========================================= */
+
+/* Jika di dalam container ada login-box, buat jadi rata tengah (centering) */
+.container:has(.login-box) {
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    flex-basis: 400px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 50px; /* Tambahan agar tidak terlalu nempel atas */
+    border-radius: 25px;
+}
+
+.login-box h2 {
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+/* Form Input Login */
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+input[type=submit] {
+    background: #280872;
+    color: white;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+}
+
+/* =========================================
+   5. RESPONSIVE (LAYAR HP)
+   ========================================= */
+@media (max-width: 700px) {
+    .container {
+        flex-direction: column;
+    }
+}
+
+/* --- DESAIN TABEL  --- */
+
+/* tabel*/
+.judul {
+    color: #555;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+}
+
+/* Tabel */
+.table {
+    width: 100%;
+    border-collapse: collapse; /* Menghilangkan jarak antar garis cell */
+    margin-top: 20px;
+}
+
+.table th, .table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+}
+
+.table th {
+    background: #eee; /* Warna abu-abu untuk kepala tabel */
+}
+
+/* Tombol di dalam Tabel */
+.tombol {
+    display: inline-block;
+    padding: 15px 30px;
+    color: #fff;
+    text-decoration: none;
+    background: #034066; /* Warna biru tombol tambah */
+    border-radius: pointer;
+}
+
+.tombol.tombol.edit.tombol.hapus {
+    padding: 10px 15px;
+    font-size: 12px;
+} /* Tombol Hapus Merah */
+
+.tombol.hapus {
+    background: #cd0404; /* Warna merah untuk tombol hapus */
+}
+/*------------------------------------------------------------------------------------
+/* --- HALAMAN FORM  --- */
+
+/* Halaman Form */
+/* Mengatur form-group agar tidak terpengaruh float */
+.form-group{
+    clear:both;
+}
+
+/* Mengatur lebar label 30% dengan teks bold */
+.form-group label{
+    display: block;
+    padding: 15px 0;
+    float: left;
+    width : 30%;
+    font-weight: bold;
+}
+
+/* Mengatur lebar .input 50% dan sejajar dengan label */
+.form-group .input{
+    display: block;
+    width: 50%;
+    float: left;
+}
+
+/* Pengaturan umum tombol agar tidak runcing dan ukurannya pas */
+.tombol {
+    display: inline-block;
+    padding: 6px 15px;      /* Diperkecil: angka pertama (atas-bawah), kedua (kiri-kanan) */
+    text-decoration: none;
+    border-radius: 10px;    /* Membuat sudut membulat (semakin besar angkanya, semakin bulat) */
+    border: none;           /* Menghilangkan garis pinggir bawaan browser */
+    cursor: pointer;
+    font-size: 23px;        /* Ukuran tulisan diperkecil sedikit */
+    color: #fff;
+    width: 200px;
+}
+
+/* Warna spesifik untuk tombol Simpan */
+.tombol.simpan {
+    background: #03507f;
+}
+
+/* Warna spesifik untuk tombol Reset/Batal */
+.tombol.reset {
+    background: #a80303;
+}
+
+
+/* Membuat tampilan form menumpuk pada layar kecil */
+@media (max-width: 700px) {
+    .form-group label, .form-group .input{
+        width: 100%;
+    }
+}
